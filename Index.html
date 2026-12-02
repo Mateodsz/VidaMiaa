@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#281044">
+  <title>Una carta para Laura</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow glow--one" aria-hidden="true"></div>
+  <div class="glow glow--two" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="card" aria-labelledby="page-title">
+      <span class="card__sparkle" aria-hidden="true">✦</span>
+      <p class="eyebrow"><span></span> UNA PEQUEÑA SORPRESA <span></span></p>
+      <h1 id="page-title">Mi amor, tienes algo<br>bonito por abrir</h1>
+      <p class="intro">Preparé estas palabras especialmente para ti.<br>Cuando quieras, aquí están. <span aria-hidden="true">♡</span></p>
+
+      <div class="letter-scene">
+        <article class="letter" id="letter" aria-hidden="true">
+          <span class="letter__shine" aria-hidden="true"></span>
+          <div class="letter__content">
+            <span class="letter__mark" aria-hidden="true">✦</span>
+            <p class="letter__hello">Hola, Vida mía:</p>
+
+            <!-- Reemplaza este texto por tu mensaje. Puedes escribir varios párrafos. -->
+            <p class="letter__message">Escribe aquí tu mensaje para Laura...</p>
+
+            <!-- Cambia esta despedida y firma por las tuyas. -->
+            <p class="letter__signoff">Con mucho cariño,<br><span>Tu nombre</span></p>
+          </div>
+        </article>
+
+        <div class="envelope" aria-hidden="true">
+          <div class="envelope__back"></div>
+          <div class="envelope__flap"></div>
+          <div class="envelope__front"></div>
+          <div class="envelope__seal"><span>♡</span></div>
+        </div>
+      </div>
+
+      <button class="open-button" id="open-button" type="button" aria-expanded="false" aria-controls="letter">
+        <span aria-hidden="true">✧</span>
+        <span id="button-label">Abre aquí</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+      <p class="hint" id="hint">Un pequeño detalle, solo para ti</p>
+      <p class="sr-only" id="opening-status" aria-live="polite"></p>
+    </section>
+    <footer class="footer">Hecho con cariño <span aria-hidden="true">♡</span></footer>
+  </main>
+
+  <script>
+    const button = document.getElementById("open-button");
+    const letter = document.getElementById("letter");
+    const label = document.getElementById("button-label");
+    const scene = document.querySelector(".letter-scene");
+    const hint = document.getElementById("hint");
+    const status = document.getElementById("opening-status");
+
+    function setLetterOpen(open) {
+      scene.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      letter.setAttribute("aria-hidden", String(!open));
+      label.textContent = open ? "Cerrar la carta" : "Abre aquí";
+      hint.textContent = open
+        ? "Espero que estas palabras te saquen una sonrisa"
+        : "Un pequeño detalle, solo para ti";
+      status.textContent = open ? "La carta está abierta." : "La carta está cerrada.";
+    }
+
+    button.addEventListener("click", () => {
+      setLetterOpen(button.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setLetterOpen(false);
+        button.focus();
+      }
+    });
+  </script>
+</body>
+</html>
+
